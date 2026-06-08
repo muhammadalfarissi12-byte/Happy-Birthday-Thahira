@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Thahira ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+overflow:hidden;
+}
+
+.page{
+width:100vw;
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.hidden{
+display:none;
+}
+
+h1{
+margin-bottom:20px;
+}
+
+button{
+padding:12px 20px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+margin:10px;
+font-size:16px;
+}
+
+input{
+padding:12px;
+width:280px;
+border:none;
+border-radius:10px;
+margin:10px;
+text-align:center;
+}
+
+.star{
+position:absolute;
+color:white;
+opacity:.5;
+animation:twinkle 3s infinite;
+}
+
+@keyframes twinkle{
+50%{
+opacity:.1;
+}
+}
+
+#runaway{
+position:absolute;
+}
+
+.heart{
+position:absolute;
+font-size:35px;
+cursor:pointer;
+}
+
+#letter{
+max-width:800px;
+line-height:1.8;
+font-size:18px;
+white-space:pre-wrap;
+}
+
+.gift{
+font-size:60px;
+cursor:pointer;
+padding:10px;
+}
+
+</style>
+</head>
+<body>
+
+<audio id="music" loop>
+<source src="alwaysforever.mp3" type="audio/mpeg">
+</audio>
+
+<div id="loginPage" class="page">
+
+<h1>🔒 Birthday Security System</h1>
+
+<p>
+Only Thahira may enter.
+</p>
+
+<input
+type="password"
+id="password"
+placeholder="Password">
+
+<button onclick="checkPassword()">
+Unlock
+</button>
+
+<p id="error"></p>
+
+</div>
+
+<div id="nameGame" class="page hidden">
+
+<h1>🧩 Identity Verification</h1>
+
+<p>
+Susun nama lengkapmu:
+</p>
+
+<p>
+R A I H A T H L A A Z N S U H E R D I
+</p>
+
+<input
+id="nameInput"
+placeholder="Ketik jawaban">
+
+<button onclick="checkName()">
+Submit
+</button>
+
+</div>
+
+<div id="calcGame" class="page hidden">
+
+<h1>📚 Kalkulus Trauma Center</h1>
+
+<p>
+∫ x² dx
+</p>
+
+<button onclick="nextPage('coolGame')">
+Aku Menyerah
+</button>
+
+<button onclick="nextPage('coolGame')">
+Aku Benci Kalkulus
+</button>
+
+<button onclick="nextPage('coolGame')">
+Tolong
+</button>
+
+<button onclick="nextPage('coolGame')">
+Semua Benar
+</button>
+
+</div>
+
+<div id="coolGame" class="page hidden">
+
+<h1>😎 Apakah Thahira Keren?</h1>
+
+<button onclick="nextPage('heartGame')">
+Ya
+</button>
+
+<button onclick="nextPage('heartGame')">
+Sangat Ya
+</button>
+
+<button onclick="nextPage('heartGame')">
+Mutlak Ya
+</button>
+
+</div>
+<div id="heartGame" class="page hidden">
+
+<h1>❤️ Collect The Hearts</h1>
+
+<p>
+Klik semua hati untuk membuka hadiah berikutnya
+</p>
+
+<p id="heartCount">
+0 / 5
+</p>
+
+</div>
+
+<div id="predictionGame" class="page hidden">
+
+<h1>🔮 Birthday Prediction</h1>
+
+<p id="predictionText">
+Tekan tombol di bawah...
+</p>
+
+<button onclick="generatePrediction()">
+Predict My Future
+</button>
+
+<button onclick="nextPage('vaultPage')">
+Continue
+</button>
+
+</div>
+
+<div id="vaultPage" class="page hidden">
+
+<h1>🔐 Birthday Vault</h1>
+
+<p>
+Masukkan kode rahasia
+</p>
+
+<input
+id="vaultInput"
+placeholder="6 digit">
+
+<button onclick="openVault()">
+Open Vault
+</button>
+
+</div>
+
+<div id="letterPage" class="page hidden">
+
+<h1>💌</h1>
+
+<div id="letter"></div>
+
+</div>
+
+<script>
+
+const PASSWORD = "220107";
+
+let heartsCollected = 0;
+
+for(let i=0;i<100;i++){
+
+let star = document.createElement("div");
+
+star.className = "star";
+
+star.innerHTML = "✦";
+
+star.style.left = Math.random()*100 + "vw";
+
+star.style.top = Math.random()*100 + "vh";
+
+document.body.appendChild(star);
+
+}
+
+function checkPassword(){
+
+const pass =
+document.getElementById("password").value;
+
+if(pass === PASSWORD){
+
+document.getElementById("music")
+.play()
+.catch(()=>{});
+
+nextPage("nameGame");
+
+}else{
+
+document.getElementById("error")
+.innerText =
+"Yakin kamu Thahira? 🤨";
+
+}
+
+}
+
+function checkName(){
+
+const answer =
+document.getElementById("nameInput")
+.value
+.toLowerCase()
+.trim();
+
+if(
+answer.includes("nazla") &&
+answer.includes("thahira") &&
+answer.includes("suherdi")
+){
+
+nextPage("calcGame");
+
+}else{
+
+alert("Masa lupa nama sendiri 😭");
+
+}
+
+}
+
+function nextPage(id){
+
+document
+.querySelectorAll(".page")
+.forEach(page=>{
+page.classList.add("hidden");
+});
+
+document
+.getElementById(id)
+.classList
+.remove("hidden");
+
+if(id==="heartGame"){
+
+spawnHearts();
+
+}
+
+}
+
+function spawnHearts(){
+
+for(let i=0;i<5;i++){
+
+let heart =
+document.createElement("div");
+
+heart.className = "heart";
+
+heart.innerHTML = "❤️";
+
+heart.style.left =
+Math.random()*90 + "%";
+
+heart.style.top =
+Math.random()*80 + "%";
+
+heart.onclick = ()=>{
+
+heart.remove();
+
+heartsCollected++;
+
+document
+.getElementById("heartCount")
+.innerText =
+heartsCollected + " / 5";
+
+if(heartsCollected===5){
+
+setTimeout(()=>{
+
+nextPage("predictionGame");
+
+},800);
+
+}
+
+};
+
+document.body.appendChild(heart);
+
+}
+
+}
+
+const predictions = [
+
+"Kamu akan tertawa hari ini 😭",
+
+"Besok akan lebih ringan ☀️",
+
+"Seseorang mendoakanmu 🤍",
+
+"Kamu akan baik-baik saja 🌸",
+
+"Good things are coming ✨",
+
+"You are loved more than you realize ❤️"
+
+];
+
+function generatePrediction(){
+
+document
+.getElementById("predictionText")
+.innerText =
+predictions[
+Math.floor(
+Math.random()*predictions.length
+)
+];
+
+}
+
+function openVault(){
+
+const code =
+document.getElementById("vaultInput")
+.value;
+
+if(code==="220107"){
+
+nextPage("letterPage");
+
+startLetter();
+
+}else{
+
+alert("Kode salah 😭");
+
+}
+
+}
+const letterText = `
+
+Hi Thahira,
+
+Di umur kamu yang ke 20 tahun ini,
+aku berharap kamu selalu menemukan alasan kamu untuk melanjutkan hidup.
+
+Aku mau kamu selalu yakin atas apa pilihan yang kamu ambil.
+
+Semoga awan selalu menuntun kemana pun kamu pergi.
+
+Semoga sinar matahari membuka jalanmu untuk sukses.
+
+Semoga hujan menahan dirinya untuk bertemu denganmu.
+
+Semoga badai menunggu agar tidak memelukmu.
+
+Dan ketika semuanya terasa berat,
+semoga kamu tetap menemukan alasan untuk terus melangkah.
+
+Pelan tidak apa-apa.
+
+Istirahat tidak apa-apa.
+
+Yang penting jangan menyerah.
+
+Karena sejauh ini,
+kamu sudah berhasil melewati semua hari yang pernah kamu pikir tidak akan bisa dilewati.
+
+Terima kasih karena sudah bertahan.
+
+Terima kasih karena tetap menjadi dirimu sendiri.
+
+Dan terima kasih karena hadir di dunia ini.
+
+Happy Birthday, Thahira ❤️
+
+`;
+
+function startLetter(){
+
+let i = 0;
+
+const target =
+document.getElementById("letter");
+
+target.innerHTML = "";
+
+function type(){
+
+if(i < letterText.length){
+
+target.innerHTML +=
+letterText.charAt(i);
+
+i++;
+
+setTimeout(type,35);
+
+}else{
+
+setTimeout(showEnding,1500);
+
+}
+
+}
+
+type();
+
+}
+
+function showEnding(){
+
+const btn =
+document.createElement("button");
+
+btn.innerText =
+"One Last Thing...";
+
+btn.onclick = ()=>{
+
+document.body.innerHTML = `
+
+<div style="
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:#0f172a;
+color:white;
+font-family:Arial;
+text-align:center;
+padding:20px;
+">
+
+<h1 style="
+font-size:50px;
+margin-bottom:20px;
+">
+🎂
+</h1>
+
+<h2>
+thank you for existing
+</h2>
+
+<br>
+
+<h1>
+Thahira ❤️
+</h1>
+
+<p style="
+margin-top:20px;
+max-width:700px;
+line-height:1.8;
+">
+
+Semoga tahun ini
+lebih baik dari tahun sebelumnya.
+
+Semoga semua hal baik
+menemukan jalannya menuju kamu.
+
+Happy 20th Birthday.
+
+</p>
+
+</div>
+
+`;
+
+createConfetti();
+
+};
+
+document
+.getElementById("letter")
+.appendChild(document.createElement("br"));
+
+document
+.getElementById("letter")
+.appendChild(document.createElement("br"));
+
+document
+.getElementById("letter")
+.appendChild(btn);
+
+}
+
+function createConfetti(){
+
+setInterval(()=>{
+
+let conf =
+document.createElement("div");
+
+conf.innerHTML = "🎉";
+
+conf.style.position = "fixed";
+
+conf.style.left =
+Math.random()*100 + "vw";
+
+conf.style.top = "-50px";
+
+conf.style.fontSize = "25px";
+
+document.body.appendChild(conf);
+
+let pos = -50;
+
+let fall =
+setInterval(()=>{
+
+pos += 5;
+
+conf.style.top =
+pos + "px";
+
+if(pos > window.innerHeight){
+
+clearInterval(fall);
+
+conf.remove();
+
+}
+
+},20);
+
+},200);
+
+}
+
+</script>
+
+</body>
+</html>
